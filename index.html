@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PlanetGame — demo</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header>
+  <div class="brand">
+  <img src="./assets/Logo.png" alt="PlanetGame" class="brand-logo">
+</div>
+  <div id="hud"></div>
+  <div id="loginBar"></div>
+</header>
+
+<main class="container">
+  <nav class="menu" id="menu"></nav>
+
+  <!-- ferestre -->
+  <section id="win-prod"  class="win" hidden><h3>Producție</h3><div id="prodList" class="list"></div><div class="sep"></div><div id="prodQueue"></div></section>
+  <section id="win-fac"   class="win" hidden><h3>Facilități</h3><div id="facList"  class="list"></div><div class="sep"></div><div id="facQueue"></div></section>
+  
+  <section id="win-res"   class="win" hidden>
+  <h3>Cercetare</h3>
+  <div id="resList"  class="list"></div>
+  <div class="sep"></div>
+  <div id="resQueue"></div>
+  </section>
+
+  <section id="win-yard"  class="win" hidden><h3>Șantier Naval</h3><div id="yardList" class="list"></div><div class="sep"></div><div id="yardQueue"></div></section>
+  <section id="win-def"   class="win" hidden>
+  <h3>Apărare</h3>
+  <div id="defList"  class="list"></div>
+  <div class="sep"></div>
+  <div id="defQueue"></div>
+
+  <div class="sep"></div>
+  <h4 class="small">Rachete interplanetare</h4>
+  <div class="small">
+    Ai disponibile: <strong id="ipmCount">0</strong> rachete
+  </div>
+  <div style="margin-top:8px;">
+    Țintă: 
+    G <input id="miss_g" type="number" min="1" value="1" style="width:80px">
+    S <input id="miss_s" type="number" min="1" value="1" style="width:80px">
+    P <input id="miss_p" type="number" min="1" max="10" value="1" style="width:80px">
+  </div>
+  <div style="margin-top:8px;">
+    Rachete de lansat:
+    <input id="miss_n" type="number" min="1" value="1" style="width:80px">
+    <button id="btnLaunchMissiles" class="primary">Lansează</button>
+  </div>
+  <div id="missPreview" class="hint small" style="margin-top:8px;"></div>
+</section>
+
+  <section id="win-fleet" class="win" hidden>
+    <h3>Flotă</h3>
+    <div class="grid2">
+      <div>
+        <table class="table" id="fleetTable"></table>
+        <div class="sep"></div>
+        <div>Misiune:
+          <select id="mission">
+            <option value="spy">Spionaj</option>
+            <option value="attack">Atac</option>
+            <option value="transport">Transport</option>
+          </select>
+          &nbsp; Țintă: G <input id="tg" type="number" min="1" value="1" style="width:80px">
+          S <input id="ts" type="number" min="1" value="1" style="width:80px">
+          P <input id="tp" type="number" min="1" max="10" value="1" style="width:80px">
+        </div>
+        <div class="sep"></div>
+        <button id="sendMission" class="primary">Execută misiune</button>
+      </div>
+      <div>
+        <div class="hint">Selectează cantitatea de trimis...</div>
+        <div id="etaBox" class="small hint"></div>
+      </div>
+    </div>
+    <div class="sep"></div>
+    <h4 class="small">Misiuni active</h4>
+    <div id="missionsList" class="list"></div>
+  </section>
+
+  <section id="win-gal" class="win" hidden>
+    <h3>Galaxie</h3>
+    <div>
+      G <input id="gal" type="number" min="1" value="1" style="width:80px">
+      S <input id="sys" type="number" min="1" value="1" style="width:80px">
+      <button id="galPrev">◀</button><button id="galNext">▶</button>
+      <input id="searchPlayer" placeholder="Caută jucător..." style="margin-left:8px"><button id="btnSearch">Caută</button>
+    </div>
+    <div class="sep"></div>
+    <div id="planetList" class="list"></div>
+  </section>
+
+  <section id="win-attack" class="win" hidden>
+    <h3>Organizare Atac</h3>
+    <div class="grid2">
+      <div>
+        Țintă: G <input id="atk_g" type="number" min="1" value="1" style="width:80px">
+        S <input id="atk_s" type="number" min="1" value="1" style="width:80px">
+        P <input id="atk_p" type="number" min="1" max="10" value="1" style="width:80px">
+        <div class="sep"></div>
+        <table class="table" id="attackTable"></table>
+        <div class="sep"></div>
+        <button id="btnAtkClear">Golește selecția</button>
+        <button id="btnAtkMax" class="primary">MAX toate</button>
+      </div>
+      <div>
+        <div id="atkSummary" class="hint"></div>
+        <div class="sep"></div>
+        <button id="btnSendAttack" class="primary">Trimite atacul</button>
+      </div>
+    </div>
+  </section>
+
+    <section id="win-tech" class="win" hidden>
+    <h3>Tech Tree</h3>
+    <div id="techTree"></div>
+    </section>
+
+
+  <section id="win-rep" class="win">
+    <h3>Rapoarte</h3>
+    <div id="reportLog" class="log"></div>
+    <div class="sep"></div>
+    <button id="btnExport">Exportă salvarea</button>
+    <input type="file" id="fileImport" accept="application/json"/>
+    <button id="btnReset" class="bad">Reset joc</button>
+  </section>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
